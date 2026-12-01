@@ -1,0 +1,15 @@
+{
+  "name": "game-support-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "游戏服务智能客服 Agent：零依赖、可运行、可评测",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
