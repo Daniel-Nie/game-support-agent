@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星域远征 · 智能客服 Agent</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <div>
+          <h1>星域远征 · 智能客服</h1>
+          <p>游戏服务 Agent · 可运行演示环境</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="badge badge-soft" id="sessionBadge">会话加载中</span>
+        <span class="badge badge-green"><span class="dot"></span>服务正常</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat-card" aria-label="客服对话">
+        <div class="chat-header">
+          <div class="avatar" aria-hidden="true">星</div>
+          <div class="chat-header-text">
+            <strong>客服小星</strong>
+            <span>意图识别 · 知识检索 · 业务办理 · 人工兜底</span>
+          </div>
+          <span class="latency" id="latencyBadge">就绪</span>
+        </div>
+
+        <div class="messages" id="messages" role="log" aria-live="polite"></div>
+
+        <div class="quick-actions" id="quickActions" aria-label="快捷问题">
+          <button type="button" data-question="充值未到账帮我查一下">充值未到账</button>
+          <button type="button" data-question="游戏总是闪退怎么办">游戏闪退</button>
+          <button type="button" data-question="我被封号了">封号查询</button>
+          <button type="button" data-question="道具误操作消耗了能补发吗">道具补发</button>
+          <button type="button" data-question="转人工客服">转人工</button>
+        </div>
+
+        <div class="composer">
+          <textarea id="input" rows="2" maxlength="500" placeholder="描述你遇到的问题，例如：充值后点券没到账…"></textarea>
+          <button type="button" id="sendBtn">发送</button>
+        </div>
+        <p class="composer-hint">Enter 发送 · Shift + Enter 换行 · 所有数据均为本地演示数据</p>
+      </section>
+
+      <aside class="sidebar" aria-label="运营面板">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>实时指标</h2>
+            <button type="button" class="link-btn" id="refreshMetrics">刷新</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><span>累计请求</span><strong id="mRequests">—</strong></div>
+            <div class="stat"><span>工具调用</span><strong id="mTools">—</strong></div>
+            <div class="stat"><span>转人工率</span><strong id="mHandoff">—</strong></div>
+            <div class="stat"><span>平均时延</span><strong id="mLatency">—</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>最近链路</h2>
+            <span class="muted">Trace</span>
+          </div>
+          <div class="trace-list" id="traceList"><p class="muted">暂无请求记录</p></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>离线评测</h2>
+            <button type="button" class="primary-btn" id="runEval">运行评测集</button>
+          </div>
+          <div id="evalResult" class="eval-result"><p class="muted">点击运行 22 条 golden case，验证意图、引用与工具调用。</p></div>
+        </section>
+
+        <section class="panel">
+          <details>
+            <summary>知识库 <span class="muted" id="kbCount"></span></summary>
+            <div id="kbList" class="mini-list"></div>
+          </details>
+          <details>
+            <summary>工具清单 <span class="muted" id="toolCount"></span></summary>
+            <div id="toolList" class="mini-list"></div>
+          </details>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
