@@ -34,7 +34,7 @@ function toolArgs(action, text) {
 
 function greetingAnswer(action) {
   if (action === 'thanks') return '不客气，这是我应该做的。还有其他可以帮你的吗？';
-  return '你好，我是星域远征的智能客服小星。我可以帮你查询账号与订单、解答游戏规则、提交工单，遇到复杂问题也能一键转人工。请说说你遇到的问题吧。';
+  return '你好，我是星域远征的 GitHub Copilot 中文客服。我可以帮你查询账号与订单、解答游戏规则、提交工单，遇到复杂问题也能转人工处理。请描述你遇到的问题。';
 }
 
 export async function runAgent({ sessionId, userId = 'u1001', text = '', messageId, traceId }) {

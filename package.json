@@ -1,9 +1,9 @@
 {
-  "name": "game-support-agent",
+  "name": "game-support-copilot-cn",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "游戏服务智能客服 Agent：零依赖、可运行、可评测",
+  "description": "星域远征 GitHub Copilot 中文智能客服：零依赖、可运行、可评测",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",

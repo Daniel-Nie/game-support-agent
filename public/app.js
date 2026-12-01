@@ -50,7 +50,7 @@ function addMessage(role, text = '') {
   row.className = `msg ${role}`;
   const who = document.createElement('div');
   who.className = 'who';
-  who.textContent = role === 'user' ? '我' : '星';
+  who.textContent = role === 'user' ? '我' : 'Copilot';
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
   const meta = document.createElement('div');
@@ -302,7 +302,7 @@ async function runEval() {
     } else {
       const note = document.createElement('p');
       note.className = 'muted';
-      note.textContent = '全部用例通过，结果已写入 Trace 之外的独立评测通道。';
+      note.textContent = '全部用例通过，评测结果已独立保存。';
       box.append(note);
     }
     toast('评测完成');
@@ -346,7 +346,7 @@ async function loadMeta() {
 
 function init() {
   $('sessionBadge').textContent = `会话 ${shortId(state.sessionId)}`;
-  addMessage('assistant', '你好，我是星域远征的智能客服小星。\n我可以帮你查订单、查封禁状态、解答游戏规则、提交工单，复杂问题会一键转人工。\n\n试试点击下方快捷问题，或直接描述你遇到的情况。');
+  addMessage('assistant', '你好，我是星域远征的 GitHub Copilot 中文客服。\n我可以帮你查订单、查封禁状态、解答游戏规则、提交工单，复杂问题也可以转人工处理。\n\n你可以点击下方快捷问题，或直接描述遇到的情况。');
   $('sendBtn').addEventListener('click', () => sendMessage($('input').value));
   $('input').addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && !event.shiftKey) {

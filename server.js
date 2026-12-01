@@ -135,7 +135,7 @@ export function createServer() {
       const method = req.method || 'GET';
 
       if (method === 'GET' && pathname === '/api/health') {
-        return json(res, 200, { ok: true, service: 'game-support-agent', time: new Date().toISOString() });
+        return json(res, 200, { ok: true, service: 'starfield-github-copilot-cn', time: new Date().toISOString() });
       }
       if (rateLimited(req) && pathname.startsWith('/api/')) {
         return json(res, 429, { error: '请求过于频繁，请稍后再试' });
